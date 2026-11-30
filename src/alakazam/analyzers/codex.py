@@ -294,9 +294,9 @@ class CodexAnalyzer(DocumentAnalyzer):
    - Keep under 80 characters
    - Use title case
    - Examples:
-     * "2022-08-16 Homesite Insurance Claim Denial Andrew Hao.pdf"
-     * "2022-09-02 Delta Dental Welcome Letter Andrew Hao.pdf"
-     * "2022-08-30 Future Automotive Service Order Andrew Hao.pdf"
+     * "2022-08-16 Homesite Insurance Claim Denial Jane Doe.pdf"
+     * "2022-09-02 Delta Dental Welcome Letter Jane Doe.pdf"
+     * "2022-08-30 Future Automotive Service Order John Smith.pdf"
 
 5. **Metadata**: Extract relevant fields like:
    - provider_name / organization / author
