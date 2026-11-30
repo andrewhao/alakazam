@@ -161,7 +161,7 @@ def create_random_scan():
     pdf.drawString(50, height - 95, "County of San Diego")
 
     pdf.setFont("Helvetica-Bold", 12)
-    pdf.drawString(50, height - 125, "Andrew Hao")
+    pdf.drawString(50, height - 125, "Jane Doe")
     pdf.drawString(50, height - 140, "123 Your Street")
     pdf.drawString(50, height - 155, "San Diego, CA 92101")
 

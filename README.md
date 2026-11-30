@@ -11,9 +11,9 @@ Transform chaotic document filenames into organized, meaningful names using AI m
 2022-11-11_GẸICo.pdf
 
 # After (with alakazam)
-2022-12-05 San Diego Superior Court Jury Summons Andrew Hao.pdf
-2022-11-16 T-Mobile Final Bill Andrew.pdf
-2022-11-11 GEICO Annual Mileage Certification Request Andrew Hao.pdf
+2022-12-05 San Diego Superior Court Jury Summons Jane Doe.pdf
+2022-11-16 T-Mobile Final Bill Jane Doe.pdf
+2022-11-11 GEICO Annual Mileage Certification Request Jane Doe.pdf
 ```
 
 ## Features

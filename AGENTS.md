@@ -11,7 +11,7 @@ This guide helps AI agents understand and work on the Alakazam codebase.
 Example:
 ```
 Before: 2022-11-06_JUROR AFFIDAVIT QUESTIONNAIRE.pdf
-After:  2022-12-05 San Diego Superior Court Jury Summons Andrew Hao.pdf
+After:  2022-12-05 San Diego Superior Court Jury Summons Jane Doe.pdf
 ```
 
 ## Architecture
