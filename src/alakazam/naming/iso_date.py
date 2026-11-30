@@ -103,7 +103,11 @@ class ISODateNaming(NamingStrategy):
 
     def generate_filename(self, analysis: Dict, original_name: str) -> str:
         """Generate filename in YYYY-MM-DD format highlighting source/author."""
-        date = analysis['document_date']
+        date = str(analysis.get('document_date', '')).strip()
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", date):
+            orig_date_match = re.match(r"^(\d{4}-\d{2}-\d{2})", Path(original_name).stem)
+            if orig_date_match:
+                date = orig_date_match.group(1)
         ext = Path(original_name).suffix
 
         description = self._select_base_description(analysis, original_name)
@@ -157,7 +161,7 @@ class ISODateNaming(NamingStrategy):
     def _extract_stem_from_filename(filename: str) -> str:
         """Strip leading YYYY-MM-DD date and trailing file extension from a filename."""
         stem = re.sub(r"\.[A-Za-z0-9]{2,5}$", "", filename).strip()
-        stem = re.sub(r"^\d{4}-\d{2}-\d{2}[\s_-]+", "", stem).strip()
+        stem = re.sub(r"^(?:\d{4}-\d{2}-\d{2}|unknown|undated)[\s_-]+", "", stem, flags=re.IGNORECASE).strip()
         return stem
 
     @classmethod

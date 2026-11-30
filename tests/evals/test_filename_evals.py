@@ -133,6 +133,21 @@ def test_cli_eval_runs_golden_dataset():
     assert "12/12 passed (100.0%)" in result.output
 
 
+def test_iso_date_naming_falls_back_to_scan_date_on_undated_document():
+    """ISODateNaming falls back to leading YYYY-MM-DD in original_name when document_date is null/undated."""
+    naming = ISODateNaming()
+    analysis = {
+        "document_date": None,
+        "document_type": "handwritten_notes",
+        "document_source": "Acme Corp",
+        "new_filename": "Undated Acme Corp Handwritten Notes Architecture Design.pdf",
+        "description": "Handwritten notes from Acme Corp design session",
+    }
+    generated = naming.generate_filename(analysis, "2023-03-06.pdf")
+    assert generated == "2023-03-06 Acme Corp Handwritten Notes Architecture Design.pdf"
+
+
+
 @pytest.mark.skipif(
     shutil.which("agy") is None,
     reason="Requires Antigravity CLI (agy) for live E2E eval",

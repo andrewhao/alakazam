@@ -149,6 +149,15 @@ class Alakazam:
             if not analysis:
                 return FileResult.error(file_path.name, "Analysis failed")
 
+            doc_date = analysis.get("document_date")
+            if not doc_date or str(doc_date).strip().lower() in ("unknown", "undated", "none", "null"):
+                import re
+                orig_date_match = re.match(r"^(\d{4}-\d{2}-\d{2})", file_path.stem)
+                if orig_date_match:
+                    analysis["document_date"] = orig_date_match.group(1)
+                else:
+                    analysis["document_date"] = None
+
             missing_fields = [f for f in ["document_date"] if not analysis.get(f)]
             if missing_fields:
                 return FileResult.error(
